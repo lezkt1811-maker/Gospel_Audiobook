@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1800" role="img" aria-labelledby="t s">
+  <title id="t">The Gospel of Lilith and Eve</title>
+  <desc id="s">Book cover: The Gospel of Lilith and Eve, What Mary Kept from the Flames, by Katy Lynn Thomas of Avalon</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FF1493" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#7a0a45" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="neon" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="1800" fill="#000"/>
+  <rect width="1200" height="1800" fill="url(#glow)"/>
+  <!-- Two joined circles (Lilith and Eve) around one flame -->
+  <g fill="none" stroke="#FE53BB" stroke-width="6" filter="url(#neon)">
+    <circle cx="480" cy="600" r="250"/>
+    <circle cx="720" cy="600" r="250"/>
+    <path d="M600 440 C 680 550, 690 620, 670 680 C 655 735, 630 760, 600 760 C 570 760, 545 735, 530 680 C 510 620, 520 550, 600 440 Z"/>
+    <path d="M600 590 C 635 650, 630 710, 600 725 C 570 710, 565 650, 600 590 Z"/>
+  </g>
+  <g text-anchor="middle" font-family="Helvetica, Arial, sans-serif">
+    <g font-weight="700" fill="#FE53BB" filter="url(#neon)">
+      <text x="600" y="1030" font-size="76" letter-spacing="8">THE GOSPEL OF</text>
+      <text x="600" y="1175" font-size="132" letter-spacing="10">LILITH</text>
+      <text x="600" y="1310" font-size="132" letter-spacing="10">AND EVE</text>
+    </g>
+    <text x="600" y="1460" font-size="58" fill="#f5e9f0">What Mary Kept</text>
+    <text x="600" y="1535" font-size="58" fill="#f5e9f0">from the Flames</text>
+    <text x="600" y="1700" font-size="34" letter-spacing="4" fill="#d9b3c8">KATY LYNN THOMAS OF AVALON</text>
+  </g>
+  <line x1="300" y1="1375" x2="900" y2="1375" stroke="#FF1493" stroke-width="3"/>
+</svg>
