@@ -23,7 +23,7 @@ Verse numbers show on the page and are not read aloud.
 ## Making the audio and publishing
 
 1. The audio remakes itself when a chapter file changes. To run it by hand: **Actions → Remake chapter audio → Run workflow.** Leave the chapter box empty for the whole book, or enter one number to redo one chapter. This also rebuilds the page.
-2. GitHub Pages publishes this repo by itself, so **every saved change goes live**, usually within a minute or two. The automatic audio run is the exception: if new audio doesn't appear, save any small change to publish it.
+2. GitHub Pages publishes this repo by itself, so **every saved change goes live**, usually within a minute or two..
 
 The site is at https://lezkt1811-maker.github.io/Gospel_Audiobook/
 
