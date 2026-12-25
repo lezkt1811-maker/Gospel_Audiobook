@@ -29,6 +29,12 @@ def book_body(path: Path) -> str:
     return "\n".join(lines).strip() + "\n"
 
 
+def mark_breaks(md: str) -> str:
+    """Show the book's own section breaks: a star, or a wide blank space."""
+    md = re.sub(r"^✶$", '<p class="star">✶</p>', md, flags=re.MULTILINE)
+    return md.replace("<!-- space -->", '<div class="space"></div>')
+
+
 def mark_verses(md: str) -> str:
     """Turn lines like "12. Text" or "12 Text" into numbered verses.
 
@@ -52,7 +58,7 @@ def chapter_list():
         chapters.append({
             "num": num,
             "title": title,
-            "html": markdown.markdown(mark_verses(content), extensions=["tables", "md_in_html"]),
+            "html": markdown.markdown(mark_breaks(mark_verses(content)), extensions=["tables", "md_in_html", "nl2br"]),
             "audio": f"audio/{num}.mp3",
             "has_audio": (AUDIO / f"{num}.mp3").exists(),
         })
@@ -64,7 +70,7 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Gospel of Lilith and Eve: What Mary Kept from the Flames</title>
+<title>The Gospel of Lilith and Eve: A Gnostic Gospel</title>
 <style>
   :root { --bg:#000; --hot:#FF1493; --neon:#FE53BB; --text:#f5e9f0; --muted:#b58ba3; --panel:#12000a; }
   * { box-sizing: border-box; }
@@ -108,6 +114,7 @@ PAGE = """<!doctype html>
   th, td { border:1px solid var(--hot); padding:8px 10px; text-align:left; vertical-align:top; }
   th { color:var(--neon); }
   .verse sup { color:var(--neon); font-size:.7em; margin-right:.45em; }
+  .star { text-align:center; color:var(--neon); } .space { height:1.6em; }
   .menu-toggle { display:none; }
   @media (max-width: 800px) {
     .layout { grid-template-columns: 1fr; }
@@ -125,7 +132,7 @@ PAGE = """<!doctype html>
 <div class="layout">
   <nav id="sidebar">
     <h1>THE GOSPEL OF LILITH AND EVE</h1>
-    <p class="subtitle">What Mary Kept from the Flames</p>
+    <p class="subtitle">A Gnostic Gospel</p>
     <p class="muted">By Katy Lynn Thomas of Avalon. Pick a chapter and press play.</p>
     <button class="menu-toggle" id="menu-toggle" aria-expanded="false">Chapters</button>
     <ol id="chapter-list">
@@ -134,7 +141,7 @@ __NAV__
   </nav>
 
   <main>
-    <img class="cover" src="cover.svg" alt="Cover of The Gospel of Lilith and Eve: What Mary Kept from the Flames">
+    <img class="cover" src="cover.jpg" alt="Cover of The Gospel of Lilith and Eve: A Gnostic Gospel">
 
     <section class="player" aria-label="Audio player">
       <div class="muted" id="now">Now playing: <span id="now-title"></span></div>

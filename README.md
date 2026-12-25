@@ -1,4 +1,4 @@
-# The Gospel of Lilith and Eve: What Mary Kept from the Flames
+# The Gospel of Lilith and Eve: A Gnostic Gospel
 
 The narrated audiobook site for the book by Katy Lynn Thomas of Avalon. It uses the same page, player and narrator voice as The Bonobo Code.
 

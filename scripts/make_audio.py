@@ -43,6 +43,7 @@ MAX_CHARS = 300     # sentences are grouped up to this length per synthesis call
 PAUSE_HEADING = 1.0
 PAUSE_BLOCK = 0.6
 PAUSE_LIST_ITEM = 0.4
+PAUSE_SECTION = 1.0
 
 # Words the voice mispronounces, respelled the way they should sound, e.g.
 #     "Magdalene": "mag-duh-lin",
@@ -94,7 +95,9 @@ def segments(md: str):
         block = block.strip()
         if not block:
             continue
-        if block.startswith("#"):
+        if block in ("✶", "<!-- space -->"):
+            yield ("pause", PAUSE_SECTION)
+        elif block.startswith("#"):
             title = clean_inline(block.lstrip("#").strip())
             yield ("speech", title)
             yield ("pause", PAUSE_HEADING)
