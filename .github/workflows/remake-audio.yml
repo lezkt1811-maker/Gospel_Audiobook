@@ -1,5 +1,4 @@
 # Remakes the narrated chapter audio (docs/audio/NN.mp3) on GitHub's computers.
-# It does not publish; run "Deploy static content to Pages" for that.
 # Run it from the Actions tab: "Remake chapter audio" → "Run workflow".
 name: Remake chapter audio
 

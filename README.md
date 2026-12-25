@@ -23,8 +23,8 @@ Verse numbers show on the page and are not read aloud.
 ## Making the audio and publishing
 
 1. The audio remakes itself when a chapter file changes. To run it by hand: **Actions → Remake chapter audio → Run workflow.** Leave the chapter box empty for the whole book, or enter one number to redo one chapter. This also rebuilds the page.
-2. **Actions → Deploy static content to Pages → Run workflow.** This is what puts the site live. The first time, set **Settings → Pages → Source** to **GitHub Actions**.
+2. GitHub Pages publishes this repo by itself, so **every saved change goes live**, usually within a minute or two. The automatic audio run is the exception: if new audio doesn't appear, save any small change to publish it.
 
-Saving changes to this repo does not publish the site, but the repo is public, so anyone can read files saved here.
+The site is at https://lezkt1811-maker.github.io/Gospel_Audiobook/
 
 The narrator is the `af_heart` voice from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), at 0.93 speed.
