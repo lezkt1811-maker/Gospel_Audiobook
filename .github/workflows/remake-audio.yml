@@ -4,6 +4,10 @@
 name: Remake chapter audio
 
 on:
+  # Runs by itself when chapter text changes (remakes every chapter)
+  push:
+    branches: ["main"]
+    paths: ["book/chapters/**"]
   workflow_dispatch:
     inputs:
       chapter:

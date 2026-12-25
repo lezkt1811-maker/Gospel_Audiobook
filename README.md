@@ -22,7 +22,7 @@ Verse numbers show on the page and are not read aloud.
 
 ## Making the audio and publishing
 
-1. **Actions → Remake chapter audio → Run workflow.** Leave the chapter box empty for the whole book, or enter one number to redo one chapter. This also rebuilds the page.
+1. The audio remakes itself when a chapter file changes. To run it by hand: **Actions → Remake chapter audio → Run workflow.** Leave the chapter box empty for the whole book, or enter one number to redo one chapter. This also rebuilds the page.
 2. **Actions → Deploy static content to Pages → Run workflow.** This is what puts the site live. The first time, set **Settings → Pages → Source** to **GitHub Actions**.
 
 Saving changes to this repo does not publish the site, but the repo is public, so anyone can read files saved here.
